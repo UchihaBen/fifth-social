@@ -51,7 +51,7 @@ export function SuggestedFriends() {
   const isLoading = isSearchLoading || isSuggestionsLoading;
 
   const users: SuggestedFriend[] =
-    (isSearching ? searchData?.users : usersData?.suggestions) ?? [];
+    (isSearching ? searchData?.users : usersData?.users) ?? [];
 
   return (
     <div className="rounded-lg border border-border bg-card shadow-sm ">

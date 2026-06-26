@@ -1,6 +1,6 @@
 import { PrivacyType } from "@/shared";
 
-export const API_BASE_URL = "https://route-posts.routemisr.com" as const;
+export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "/api";
 
 export const API_ENDPOINTS = {
   AUTH: {
@@ -63,5 +63,15 @@ export const API_ENDPOINTS = {
     READ_NOTIFICATION: (notificationId: string) =>
       `/notifications/${notificationId}/read`,
     READ_ALL_NOTIFICATIONS: "/notifications/read-all",
+  },
+  MESSAGES: {
+    GET_CONVERSATIONS: "/conversations",
+    CREATE_CONVERSATION: "/conversations",
+    ADD_MEMBERS: (conversationId: string) =>
+      `/conversations/${conversationId}/members`,
+    GET_MESSAGES: (conversationId: string, page: number, limit: number) =>
+      `/conversations/${conversationId}/messages?page=${page}&limit=${limit}`,
+    SEND_MESSAGE: (conversationId: string) =>
+      `/conversations/${conversationId}/messages`,
   },
 } as const;

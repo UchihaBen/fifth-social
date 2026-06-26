@@ -4,7 +4,7 @@ import { ROUTES, routing } from "./core";
 
 const intlMiddleware = createMiddleware(routing);
 
-const protectedRoutes = [ROUTES.FEED];
+const protectedRoutes = [ROUTES.FEED, ROUTES.MESSAGES];
 
 const anonRoutes = [ROUTES.LOGIN, ROUTES.SIGNUP];
 
@@ -47,5 +47,5 @@ export default async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: "/((?!api|trpc|_next|_vercel|.*\\..*).*)",
+  matcher: "/((?!api|users|posts|notifications|conversations|trpc|_next|_vercel|.*\\..*).*)",
 };

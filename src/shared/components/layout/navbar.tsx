@@ -2,7 +2,7 @@
 
 import { cn, Link, ROUTES, usePathname } from "@/core";
 import { useGetUnreadCount, useLogout } from "@/features";
-import { Bell, Home, LogOut, Menu, Settings, User } from "lucide-react";
+import { Bell, Home, LogOut, Menu, MessageCircle, Settings, User } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useSyncExternalStore } from "react";
@@ -37,6 +37,7 @@ export function Navbar() {
 
   const navItems = [
     { label: t("feed"), href: ROUTES.FEED, icon: Home },
+    { label: t("messages"), href: ROUTES.MESSAGES, icon: MessageCircle },
     { label: t("profile"), href: ROUTES.PROFILE, icon: User },
     { label: t("notifications"), href: ROUTES.NOTIFICATIONS, icon: Bell },
   ];

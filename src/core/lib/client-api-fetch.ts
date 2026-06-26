@@ -17,7 +17,17 @@ export async function clientApiFetch(url: string, options: RequestInit = {}) {
     headers,
   });
 
-  const data = await res.json();
+  const text = await res.text();
+  let data: { message?: string };
+  try {
+    data = JSON.parse(text);
+  } catch {
+    throw new Error(
+      res.ok
+        ? "Invalid JSON response"
+        : `API error ${res.status} — kiểm tra server đang chạy và URL đúng`
+    );
+  }
 
   if (!res.ok) {
     throw new Error(data?.message || "Request failed");

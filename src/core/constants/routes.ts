@@ -7,4 +7,5 @@ export const ROUTES = {
   SETTINGS: "/settings",
   USER: "/user",
   SUGGESTED_FRIENDS: "/suggested-friends",
+  MESSAGES: "/messages",
 } as const;

@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: fifth-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: fifth
+      POSTGRES_PASSWORD: fifth123
+      POSTGRES_DB: fifth_social
+    ports:
+      - "5435:5432"
+    volumes:
+      - fifth_pgdata:/var/lib/postgresql/data
+
+volumes:
+  fifth_pgdata:

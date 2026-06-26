@@ -141,6 +141,15 @@ export function SettingsCard() {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-32">
               <DropdownMenuItem
+                onClick={() => toggleLanguage("vi")}
+                className="justify-between"
+              >
+                <span>{t("vietnamese")}</span>
+                {locale === "vi" && (
+                  <Check className="h-3.5 w-3.5 text-primary" />
+                )}
+              </DropdownMenuItem>
+              <DropdownMenuItem
                 onClick={() => toggleLanguage("en")}
                 className="justify-between"
               >
